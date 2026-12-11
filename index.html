@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patcharathida's Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a business and IT student, with a welcome screen in outlined script lettering, an about section with a lanyard ID card, and a work section of folders that open onto projects. Each project shows phone mockups, a short story and a built-with box. Similar to a designer or student web portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clean, playful-personal, white page with black lines
+   IDEA: a computer desktop — folders you open, a lanyard ID
+   PICTURE: real phone mockups of each project
+   COLOUR+TYPE: white, black, Figma-blue accent; Yellowtail outline / Inter Tight tight / JetBrains Mono
+   LAYOUT: one long page, full-screen sections, fixed top bar with pill buttons */
+:root{--bh:66px;color-scheme:light;--bg:#fff;--ink:#0a0a0a;--blue:#0a6ddb;--blue-soft:#d4e5f9;--line:#111}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bh) - 3px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.sans{font-family:"Inter Tight",system-ui,sans-serif;letter-spacing:-.06em;line-height:.9;font-weight:400}
+section{min-height:calc(100vh - var(--bh));padding:clamp(40px,6vw,96px) clamp(20px,5.6vw,108px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.bar{position:sticky;top:0;z-index:50;height:var(--bh);background:#fff;border-bottom:3px solid var(--line);display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:0 20px}
+.bar a.logo{margin-right:auto;font:400 22px/1 "Inter Tight",sans-serif;letter-spacing:-.04em;text-decoration:none;padding-left:4px}
+.pill{font-family:"Inter Tight",sans-serif;letter-spacing:-.06em;font-size:22px;line-height:1;text-decoration:none;border:2px solid #222;border-radius:999px;padding:7px 22px 9px;transition:background .2s,color .2s}
+.pill:hover,.pill:focus-visible{background:var(--ink);color:#fff;outline:none}
+@media(max-width:600px){:root{--bh:58px}.bar{gap:10px;padding:0 12px}.pill{font-size:18px;padding:6px 16px 8px}.bar a.logo{display:none}}
+</style>
+<header class="bar" id="bar">
+  <a class="logo" href="#home">Patcharathida’s Portfolio</a>
+  <a class="pill" href="#work">work</a>
+  <a class="pill" href="#about">about me!</a>
+</header>
+
+<!-- ============ WELCOME ============ -->
+<style>
+#home,.st{background:linear-gradient(#fff 0%,#fff0 38%,#fff0 68%,#fff 100%),repeating-linear-gradient(90deg,var(--s1,#fbd9e8) 0 36px,var(--s2,#fff1f7) 36px 77px)}
+#about{--dot:radial-gradient(circle,#fff 0 11px,#0000001f 12px,#0000 13.5px);background:var(--dot) 0 0/146px 140px,var(--dot) 73px 70px/146px 140px,linear-gradient(#fff,#fbd3e5 50%,#fff);background-attachment:local}
+#work{background:linear-gradient(#fffffff2,#fff0 40%,#fff0 68%,#fff),repeating-linear-gradient(0deg,#f6c6db55 0,#f6c6db30 18px,#0000 34px,#0000 46px,#f6c6db30 62px,#f6c6db55 77px),repeating-linear-gradient(90deg,#f8d0e1 0,#fbdce9 12px,#fff3f8 26px,#fff3f8 44px,#fbdce9 60px,#f8d0e1 77px)}
+#home{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,90px);text-align:center}
+.hero{font-family:"Yellowtail",cursive;font-weight:400;margin:0;font-size:clamp(60px,8.2vw,168px);line-height:.82;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke}
+.hero span{display:block}
+.hero span+span{margin-left:-.4em}
+.hero:hover{color:#fffbe6}
+.idcard{position:relative;width:clamp(280px,25vw,440px);background:#fff;border:2px solid #111;border-radius:20px;padding:clamp(28px,3vw,48px) clamp(24px,2.4vw,40px) clamp(26px,2.6vw,44px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,2.6vw,46px);transition:transform .3s}
+.idcard:hover{transform:translateY(-4px)}
+.idcard h2{margin:0;font:700 clamp(26px,2.2vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.idph{width:62%;border:1.5px solid #111;line-height:0}
+.idph img{width:100%}
+.clip{position:absolute;top:-38px;right:16px;width:52px;overflow:visible;filter:drop-shadow(1px 2px 1px #0003)}
+.start{display:flex;justify-content:center;align-items:center;gap:1.6em;width:100%;padding:.45em 1em;border:2px solid #111;border-radius:14px;background:linear-gradient(#fff,#f7c3da);font:400 clamp(22px,1.9vw,34px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none;position:relative;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s cubic-bezier(.3,1.6,.5,1),background-position .4s;background-size:100% 200%;background-position:0 0}
+.start:hover,.start:focus-visible{transform:translateY(-4px);box-shadow:0 6px 0 #111;outline:none;background-position:0 40%}
+.start:active,.start.go{transform:translateY(2px);box-shadow:0 0 0 #111;transition-duration:.08s}
+.start svg{width:1.5em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.start:hover svg{transform:translateX(6px)}
+.start.go svg{animation:shoot .6s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes shoot{35%{transform:translateX(-8px)}100%{transform:translateX(70px);opacity:0}}
+.idcard.go{animation:wave .7s ease-in-out}
+@keyframes wave{30%{transform:rotate(-2.5deg) translateY(-6px)}65%{transform:rotate(1.5deg)}100%{transform:none}}
+.spark{position:absolute;left:var(--l);top:50%;pointer-events:none;font-size:var(--s);line-height:1;color:var(--c);animation:spark .8s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spark{from{transform:translate(-50%,-50%) scale(.3);opacity:1}70%{opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(160deg);opacity:0}}
+@media(max-width:860px){#home{grid-template-columns:1fr;justify-items:center}}
+.hero{transition:color .5s}
+</style>
+<section id="home" class="homev">
+  <h1 class="hero"><span>Patcharathida's</span><span>Portfolio</span></h1>
+  <div class="idcard">
+    <svg class="clip" viewBox="-4 -4 52 132" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M30 34V96a10 10 0 0 1-20 0V18a14 14 0 0 1 28 0v86a18 18 0 0 1-36 0V40" stroke="#8d929b" stroke-width="5"/><path d="M30 34V96a10 10 0 0 1-20 0V18a14 14 0 0 1 28 0v86a18 18 0 0 1-36 0V40" stroke="#eef0f2" stroke-width="1.8"/></g></svg>
+    <h2>Hello!</h2>
+    <div class="idph"><img src="img/id-photo.jpg" alt="Portrait of Patcharathida" width="441" height="550"></div>
+    <a class="start" href="#about">Let's Start! <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h42M33 2l11 10-11 10" fill="none" stroke="#111" stroke-width="3"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+#about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,5vw,120px);align-items:start;padding-top:0}
+#about{overflow:clip}
+.lanyard{position:relative;width:min(100%,640px);transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+.lanyard:hover{animation-duration:1.6s}
+.js .lanyard:not(.in){transform:translateY(-105%);animation:none}
+.js .lanyard.in{animation:drop .9s cubic-bezier(.25,.8,.35,1),swing 4.5s ease-in-out .9s infinite}
+.js .lanyard.in:hover{animation-duration:.9s,1.6s}
+@keyframes drop{from{transform:translateY(-105%) rotate(1.6deg)}to{transform:rotate(1.6deg)}}
+/* typing headings */
+.js .sel .ch{display:none}.sel .ch.on{display:inline}
+.caret{display:inline-block;width:.05em;height:.78em;background:var(--blue);margin-left:.03em;vertical-align:-.04em;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* soft rise-in */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes swing{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+.sel{position:relative;display:inline-block;white-space:nowrap;background:var(--blue-soft);border-inline:4px solid var(--blue);padding:.06em .3em 0 .3em;margin:clamp(60px,9vw,110px) 0 .5em 0;font-size:clamp(56px,7.6vw,150px)}
+.sel::before,.sel::after{content:"";position:absolute;width:.3em;height:.3em;max-width:52px;max-height:52px;border-radius:50%;background:var(--blue)}
+.sel::before{left:-.17em;top:-.13em}.sel::after{right:-.17em;bottom:-.13em}
+.about p{max-width:36em;margin:0 0 1.3em}
+@media(max-width:860px){#about{grid-template-columns:1fr}.lanyard{width:min(80%,420px);margin:auto}}
+</style>
+<section id="about" class="homev">
+  <div class="lanyard">
+    <img src="img/lanyard.webp" alt="ID card on a lanyard with a photo of Patcharathida" width="1160" height="1390">
+  </div>
+  <div class="about">
+    <h2 class="sans sel">ABOUT ME</h2>
+    <p>Hi, I'm Patcharathida Chaidet,<br>a Modern Management and Information Technology student at Chiang Mai University.</p>
+    <p>I'm interested in business and enjoy learning about management and IT.</p>
+    <p>In my free time, I love doing graphic design. I enjoy playing with colors and layouts, making stickers, and turning simple ideas into something fun and easy to understand.</p>
+    <p>I'm still exploring what suits me best. I'm open to trying new things, learning from others, and finding ways to bring business, technology and creativity together.</p>
+  </div>
+</section>
+
+<!-- ============ WORK / FOLDERS ============ -->
+<style>
+.big{font-size:clamp(72px,9.5vw,180px);margin:0 0 .45em}
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,80px);text-align:center}
+.folder{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:18px;perspective:900px}
+.fico{position:relative;width:min(100%,320px);aspect-ratio:320/270}
+.fico i{position:absolute;inset:0}
+.fico .back{background:linear-gradient(#7db6e6,#68a2d6);border-radius:16px 16px 12px 12px;top:10%}
+.fico .back::before{content:"";position:absolute;left:0;top:-10%;width:48%;height:16%;background:#8cc1ec;border-radius:16px 22px 0 0}
+.fico .paper{left:2%;right:2%;top:11%;bottom:20%;background:#fff;border-radius:8px;box-shadow:0 1px 3px #0002;transition:transform .35s}
+.fico .front{top:18%;background:linear-gradient(#9acdf2,#80b8ef);border-radius:12px;box-shadow:0 -2px 6px #0002;transform-origin:50% 100%;transition:transform .35s}
+.folder:hover .front,.folder:focus-visible .front{transform:rotateX(-28deg)}
+.folder:hover .paper,.folder:focus-visible .paper{transform:translateY(-14%)}
+.folder:focus-visible{outline:none}
+.folder:focus-visible .flabel{text-decoration:underline}
+.flabel{font-size:clamp(20px,2vw,38px);line-height:1}
+.fsub{font:13px/1.4 "JetBrains Mono",monospace;color:#555;margin-top:-6px;max-width:26em}
+@media(max-width:700px){.folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="work" class="homev">
+  <h2 class="sans big">WORK</h2>
+  <div class="folders">
+    <a class="folder" href="#apps"><span class="fico"><i class="back"></i><i class="paper"></i><i class="front"></i></span><span class="sans flabel">APPS &amp; DIGITAL PRODUCTS</span><span class="fsub">Daydream · Khanom Thian</span></a>
+    <a class="folder" href="#business"><span class="fico"><i class="back"></i><i class="paper"></i><i class="front"></i></span><span class="sans flabel">BUSINESS &amp; SYSTEM DESIGN</span><span class="fsub">Grab &amp; Go · Umbra</span></a>
+    <a class="folder" href="#graphic"><span class="fico"><i class="back"></i><i class="paper"></i><i class="front"></i></span><span class="sans flabel">GRAPHIC &amp; BRANDING</span><span class="fsub">Cocoa Baansuan · Fanbase · Stickers · Poster</span></a>
+  </div>
+</section>
+
+<!-- ============ PROJECT TEMPLATE ============ -->
+<style>
+.cat{display:flex;align-items:baseline;gap:16px;border-top:3px solid var(--line);padding:10px clamp(20px,5.6vw,108px) 9px;margin:0;font-size:clamp(17px,1.5vw,24px);line-height:1.2;position:sticky;top:calc(var(--bh) - 3px);background:#fff;z-index:10;border-bottom:1px solid #0000001a}
+.cat{align-items:center}
+.cat h3{margin:0;font-size:inherit;font-weight:400;line-height:1.2;white-space:nowrap}
+.cat small{font:12px "JetBrains Mono",monospace;letter-spacing:0;color:#666}
+.catnav{margin-left:auto;display:flex;gap:4px}
+.catnav a{font:15px/1 "Inter Tight",sans-serif;letter-spacing:-.01em;text-decoration:none;padding:6px 12px;border:1.5px solid transparent;border-radius:999px}
+.catnav a:hover{border-color:#bbb}
+.catnav a.on{background:#111;color:#fff}
+.cat .back{font:13px "JetBrains Mono",monospace;letter-spacing:0;white-space:nowrap}
+.view{display:none}
+.view .cat{border-top:0}
+body[data-view=apps] .view[data-view=apps],body[data-view=business] .view[data-view=business],body[data-view=graphic] .view[data-view=graphic]{display:block}
+body[data-view] .homev{display:none!important}
+.nextf{display:flex;justify-content:flex-end;padding:28px clamp(20px,5.6vw,108px) 40px}
+.nextf a{font:400 clamp(18px,1.7vw,24px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none;border:2px solid #111;border-radius:999px;padding:12px 22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.nextf a:hover{transform:translateY(-3px);box-shadow:0 5px 0 #111}
+@media(max-width:860px){.cat h3,.cat .back{display:none}.catnav{margin-left:0;flex:1;justify-content:space-between}}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,110px);align-items:center;min-height:calc(100vh - var(--bh) - 46px)}
+.proj .txt{text-align:right}
+.proj.flip .shot{order:2}.proj.flip .txt{text-align:left}
+.ptitle{font-size:clamp(56px,7.4vw,140px);margin:0 0 .12em}
+.plink{font-family:"Inter Tight",sans-serif;letter-spacing:-.05em;font-size:clamp(22px,2.2vw,38px);margin:0 0 1em;line-height:1.1}
+.plink a{margin-left:.5em}
+.txt p{margin:0 0 .9em;max-width:42em;display:inline-block}
+.box{display:inline-block;text-align:inherit;border:2px solid #222;border-radius:6px;padding:14px 26px;font-weight:700;font-size:clamp(15px,1.35vw,24px);line-height:1.6;margin-top:.6em}
+.shot{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,1.6vw,28px)}
+.shot.two{padding-inline:9%}
+.posters{align-items:flex-start}
+.posters figure{flex:1;margin:0;text-align:left}
+.posters .zoom{border:2px solid #111;line-height:0;transition:transform .25s}
+.posters .zoom:hover,.posters .zoom:focus-visible{transform:translateY(-6px) rotate(-1deg)}
+.posters img{filter:none}
+.posters figcaption{margin-top:10px;font-size:15px;line-height:1.4}
+.shot img{min-width:0;width:auto;height:auto}
+.js .shot img{backface-visibility:hidden;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .shot img:nth-child(2){transition-delay:.12s}.js .shot img:nth-child(3){transition-delay:.24s}
+.js .shot.in img{opacity:1;transform:none}
+.shot:hover img,.js .shot.in:hover img{transform:translateY(-6px)}
+@media(max-width:860px){.proj,.proj.flip{grid-template-columns:1fr}.proj .shot,.proj.flip .shot{order:0}.proj .txt,.proj.flip .txt{text-align:left}.cat small{display:none}}
+</style>
+
+<div class="view" data-view="apps">
+<!-- ===== 1. APPS & DIGITAL PRODUCTS ===== -->
+<div class="cat" id="apps"><h3 class="sans">01 — APPS &amp; DIGITAL PRODUCTS</h3><small>ideas I came up with and actually shipped</small><nav class="catnav" aria-label="Folders"><a href="#apps" class="cn on" aria-current="page">Apps</a><a href="#business" class="cn">Business</a><a href="#graphic" class="cn">Graphic</a></nav><a href="#work" class="back">← all folders</a></div>
+
+<div class="st" style="--s1:#d6e6fb;--s2:#f0f6ff">
+<section class="proj">
+  <div class="shot"><img src="img/daydream-1.webp" alt="Daydream app screen" width="533" height="1100" style="flex:0.485"><img src="img/daydream-2.webp" alt="Daydream app screen" width="533" height="1100" style="flex:0.485"><img src="img/daydream-3.webp" alt="Daydream app screen" width="533" height="1100" style="flex:0.485"></div>
+  <div class="txt">
+    <h4 class="sans ptitle">DAYDREAM</h4>
+    <p class="plink">Download Here!<a href="https://play.google.com/store/apps/details?id=com.daydream.daydream_digital_diary" target="_blank" rel="noopener">DAYDREAM DIGITAL DIARY ↗</a></p>
+    <p>Inspired by 2000s movies, where characters often keep a diary, I wanted to make a journaling app with that same nostalgic feel. I also love journaling myself, so I built something I would actually use. I designed the whole look and feel myself, then built the app with an AI coding tool. Daydream is now available on Google Play.</p>
+    <div class="box">Built with: Antigravity, Dart, Supabase<br>Role: Idea, UI design</div>
+  </div>
+</section>
+<style>
+.plan{min-height:0;padding-top:0}
+.plan .lead{max-width:46em;margin:0 0 24px}
+.pcards{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(12px,1.6vw,22px);max-width:1240px;align-items:stretch}
+.pcard{background:#fff;border:2px solid #111;border-radius:14px;padding:18px 20px}
+.pcard h6{margin:0 0 14px;font:500 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.pcard h6 small{display:block;margin-top:4px;font:12px "JetBrains Mono",monospace;letter-spacing:0;color:#666}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1.5px solid #111;border-radius:999px;padding:5px 12px;font:15px/1.2 "Inter Tight",sans-serif;background:#f0f6ff}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.bars li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 2.4em;align-items:center;gap:10px;font-size:13px;line-height:1.25}
+.tb{height:12px;background:#eef2f8;border-radius:6px;overflow:hidden}.tb i{display:block;height:100%;background:#8fb4e6;border-radius:6px}
+.bars li.qa .tb i{background:var(--blue)}.bars li.qa .tl{font-weight:700}
+.th{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:14px;line-height:1.45}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--blue);color:#fff;font:700 12px/1 "Inter Tight",sans-serif;margin-top:1px}
+.pnote{margin:14px 0 0;font-size:13px;color:#555;max-width:60em}
+@media(max-width:960px){.pcards{grid-template-columns:1fr}}
+</style>
+<section class="plan" aria-label="Daydream project plan">
+  <h5 class="sans" style="font-size:clamp(40px,4.4vw,84px);margin:0 0 .2em">PROJECT PLAN</h5>
+  <p class="lead">Before building, I set the scope, broke the work into tasks and wrote checks that each feature had to pass.</p>
+  <div class="pcards">
+    <div class="pcard"><h6>Scope<small>5 core features</small></h6>
+      <ul class="chips"><li>Sign up &amp; log in</li><li>Diaries</li><li>Daily entries</li><li>Decorate pages</li><li>Mood tracker</li></ul></div>
+    <div class="pcard"><h6>Work plan<small>8 tasks · 60 planned hours</small></h6><ul class="bars"><li><span class="tl">Requirements & scope</span><span class="tb"><i style="width:41.7%"></i></span><span class="th">5h</span></li><li><span class="tl">UX/UI design & user flow</span><span class="tb"><i style="width:66.7%"></i></span><span class="th">8h</span></li><li><span class="tl">Database & accounts</span><span class="tb"><i style="width:58.3%"></i></span><span class="th">7h</span></li><li><span class="tl">Diaries & daily entries</span><span class="tb"><i style="width:83.3%"></i></span><span class="th">10h</span></li><li><span class="tl">Decorating with images & stickers</span><span class="tb"><i style="width:100.0%"></i></span><span class="th">12h</span></li><li><span class="tl">Mood tracker</span><span class="tb"><i style="width:33.3%"></i></span><span class="th">4h</span></li><li class="qa"><span class="tl">Testing & bug fixes</span><span class="tb"><i style="width:83.3%"></i></span><span class="th">10h</span></li><li><span class="tl">User guide & handover</span><span class="tb"><i style="width:33.3%"></i></span><span class="th">4h</span></li></ul></div>
+    <div class="pcard"><h6>Quality checks<small>Acceptance criteria</small></h6>
+      <ul class="checks">
+        <li>Tested with two accounts: each one sees only its own diaries.</li>
+        <li>Stickers stay exactly where they were placed after closing and reopening the app.</li>
+        <li>Uploads accept JPG, PNG or WebP up to 2 MB per image.</li>
+      </ul></div>
+  </div>
+  <p class="pnote">Cost estimated bottom-up, cross-checked with a parametric estimate, then priced with a 10% contingency and 20% markup. Done as a class exercise; hours are planned, not measured.</p>
+</section>
+</div>
+
+<section style="--s1:#f1e2c6;--s2:#fbf5ea" class="st proj flip">
+  <div class="shot two"><img src="img/khanom-1.webp" alt="Let's Make Khanom Thian game screen" width="533" height="1100" style="flex:0.485"><img src="img/khanom-2.webp" alt="Let's Make Khanom Thian game screen" width="533" height="1100" style="flex:0.485"></div>
+  <div class="txt">
+    <h4 class="sans ptitle">LET'S MAKE KHANOM THIAN!</h4>
+    <p class="plink">Play Here!<a href="https://bibib8.github.io/Let-s-Make-Khanom-Tian-/" target="_blank" rel="noopener">LET'S MAKE KHANOM THIAN! ↗</a></p>
+    <p>Mini games have been trending lately, but I rarely saw any made by Thai creators, so I decided to try making one myself. I picked Khanom Thian, a traditional Thai dessert, so the game would feel Thai. I came up with the idea and directed the visuals: I used Gemini to generate the images because it gave the most beautiful results, and Claude to write the code.</p>
+    <div class="box">Built with: Gemini (visuals), Claude (code)<br>Role: Idea, art direction</div>
+  </div>
+</section>
+
+<nav class="nextf"><a href="#business">Next folder: Business &amp; System Design →</a></nav>
+</div>
+<div class="view" data-view="business">
+<!-- ===== 2. BUSINESS & SYSTEM DESIGN ===== -->
+<div class="cat" id="business"><h3 class="sans">02 — BUSINESS &amp; SYSTEM DESIGN</h3><small>my major, in practice</small><nav class="catnav" aria-label="Folders"><a href="#apps" class="cn">Apps</a><a href="#business" class="cn on" aria-current="page">Business</a><a href="#graphic" class="cn">Graphic</a></nav><a href="#work" class="back">← all folders</a></div>
+
+<div class="st" style="--s1:#dbe2ec;--s2:#f2f5f9">
+<section class="proj">
+  <div class="shot two"><img src="img/grabgo-1.webp" alt="Grab &amp; Go app screen" width="540" height="1100" style="flex:0.491"><img src="img/grabgo-2.webp" alt="Grab &amp; Go app screen" width="540" height="1100" style="flex:0.491"></div>
+  <div class="txt">
+    <h4 class="sans ptitle">GRAB &amp; GO</h4>
+    <p class="plink">Prototype Here!<a href="https://www.figma.com/proto/NYe3hCluC4mCiw7sIou2M8/Grab---Go?t=ZyYtcQUurosRyg6K-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;node-id=134-217&amp;starting-point-node-id=134%3A217" target="_blank" rel="noopener">GRAB &amp; GO ↗</a></p>
+    <p>A group project where we designed a prototype of a mobile accounting app for a convenience store that still relied on paper documents. The prototype brings five core processes into one app: purchase orders, cash purchases, credit purchases, goods receiving and debt payment. I designed the UX/UI and built the prototype in Figma. I also designed the system's forms and documents, such as the purchase order, goods receipt note and payment voucher.</p>
+    <div class="box">Built with: Figma<br>Role: UX/UI design, prototype, document design</div>
+  </div>
+</section>
+<style>
+.flow{min-height:0;padding-top:0}
+.flow .lead{max-width:44em;margin:0 0 24px}
+.steps{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.steps button{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 14px 6px 6px;border:1.5px solid #111;border-radius:999px;background:#fff;font:400 17px/1 "Inter Tight",sans-serif;white-space:nowrap;letter-spacing:-.02em;transition:background .2s,color .2s,transform .2s}
+.steps button:hover{transform:translateY(-2px)}
+.steps button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font:700 12px/1 "JetBrains Mono",monospace}
+.steps button small{font:11px "JetBrains Mono",monospace;letter-spacing:0;opacity:.7}
+.steps button[aria-selected=true]{background:#33415a;color:#fff;border-color:#33415a}
+.steps button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.steps .ar{font-size:16px;color:#33415a}
+.fpanel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.5vw,40px);align-items:start;background:#fff;border:2px solid #111;border-radius:14px;padding:clamp(14px,2vw,28px);max-width:1240px}
+.fpanel h6{margin:0 0 10px;font:13px "JetBrains Mono",monospace;color:#555;text-transform:none}
+.fpanel .zoom img{width:100%}
+.fpanel .dg{border:1px solid #ddd}
+.phs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.phs .mid{font:13px "JetBrains Mono",monospace;color:#555;text-align:center;line-height:1.3}
+.phs figure{margin:0;text-align:center}.phs figcaption{font-size:13px;margin-top:6px;color:#444}
+.fcap{grid-column:1/-1;margin:4px 0 0;padding-top:14px;border-top:1px solid #e3e3e3}
+.fcap b{font-family:"Inter Tight",sans-serif;font-size:19px;letter-spacing:-.02em;margin-right:.5em}
+.fpanel>*{transition:opacity .3s}.fpanel.sw>*{opacity:0}
+.team{margin:16px 0 0;font-size:15px;color:#333}
+@media(max-width:860px){.fpanel{grid-template-columns:1fr}}
+@media(max-width:600px){.steps{gap:4px}.steps button{flex:1 1 0;min-width:0;padding:6px 8px 6px 5px;font-size:15px;gap:5px}.steps button small{display:none}.steps .ar{font-size:13px}}
+</style>
+<section class="flow" aria-label="How the Grab and Go system works">
+  <h5 class="sans" style="font-size:clamp(40px,4.4vw,84px);margin:0 0 .2em">HOW THE SYSTEM WORKS</h5>
+  <p class="lead">Buying stock in the store follows three steps. Pick a step to see who does what, the screen staff fill in, and the document the system creates.</p>
+  <div class="steps" role="tablist" aria-label="Process steps" id="ggsteps">
+    <button type="button" role="tab" id="ggs0"><b>1</b>Order <small>Purchase</small></button><span class="ar" aria-hidden="true">→</span>
+    <button type="button" role="tab" id="ggs1"><b>2</b>Receive <small>Goods in</small></button><span class="ar" aria-hidden="true">→</span>
+    <button type="button" role="tab" id="ggs2"><b>3</b>Pay <small>Supplier</small></button>
+  </div>
+  <div class="fpanel" id="ggpanel" role="tabpanel">
+    <div><h6>Who does what (activity diagram)</h6><button type="button" class="zoom dg" aria-label="Enlarge activity diagram"><img id="ggdg" alt="" width="1408" height="1000"></button></div>
+    <div><h6>Staff fill in → the system creates</h6>
+      <div class="phs">
+        <figure><button type="button" class="zoom" aria-label="Enlarge form"><img id="ggform" alt="" width="443" height="900"></button><figcaption id="ggformc"></figcaption></figure>
+        <span class="mid" aria-hidden="true">→</span>
+        <figure><button type="button" class="zoom" aria-label="Enlarge document"><img id="ggdoc" alt="" width="443" height="900"></button><figcaption id="ggdocc"></figcaption></figure>
+      </div>
+    </div>
+    <p class="fcap" id="ggcap" aria-live="polite"></p>
+  </div>
+  <p class="team">Team project of 6 · My part: UX/UI design, prototype and slide presentation</p>
+</section>
+</div>
+
+<div class="st" style="--s1:#e6dfd6;--s2:#f6f2ed">
+<section class="proj flip">
+  <div class="shot"><img src="img/umbra-poster.webp" alt="Umbra brand artwork" width="778" height="1100" style="flex:0.707"><img src="img/umbra-ig.webp" alt="Umbra brand artwork" width="552" height="1100" style="flex:0.502"></div>
+  <div class="txt">
+    <h4 class="sans ptitle">UMBRA</h4>
+    <p class="plink">View Code!<a href="https://github.com/3towson/SD_Project" target="_blank" rel="noopener">UMBRA ↗</a></p>
+    <p>A fictional home decor brand our team created from scratch, selling modern, art-inspired pieces to young professionals in the city. I defined the brand's visual identity, created artwork such as the Instagram page, membership card and privilege poster, and designed the admin system in Figma, covering sales orders, invoices, product and customer management, and the dashboard. A teammate developed it into a working web app. Mood images were curated from the internet.</p>
+    <div class="box">Built with: Canva, Figma, PHP, MySQL<br>Role: Brand identity, admin system UI, artwork</div>
+  </div>
+</section>
+<style>
+.admin{min-height:0;padding-top:0}
+.admin h5{font-size:clamp(40px,4.4vw,84px);margin:0 0 .2em}
+.admin .lead{max-width:44em;margin:0 0 28px}
+.browser{border:2px solid #111;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 18px 40px #0000001a;max-width:1240px}
+.bchrome{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;border-bottom:2px solid #111;background:#f4f1ec}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid #111;background:#fff}
+.dots i:nth-child(1){background:#f7a6a0}.dots i:nth-child(2){background:#f8d98b}.dots i:nth-child(3){background:#a8d8a0}
+.tabs{display:flex;gap:6px;overflow-x:auto;flex:1}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;font:400 16px/1 "Inter Tight",sans-serif;padding:9px 14px;border:1.5px solid transparent;border-radius:999px;transition:background .2s,border-color .2s}
+.tabs button:hover{background:#fff;border-color:#bbb}
+.tabs button[aria-selected=true]{background:#2e241f;color:#fff;border-color:#2e241f}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.url{flex-basis:100%;font:13px/1 "JetBrains Mono",monospace;color:#666;background:#fff;border:1px solid #ddd;border-radius:8px;padding:8px 12px}
+.bview{position:relative;aspect-ratio:1400/794;background:#fff}
+.bview img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.bview img.on{opacity:1}
+.bcap{margin:16px 0 0;max-width:60em;min-height:3.2em}
+.bcap b{font-family:"Inter Tight",sans-serif;font-size:19px;letter-spacing:-.02em;margin-right:.5em}
+</style>
+<section class="admin" aria-label="Umbra admin system">
+  <h5 class="sans">ADMIN SYSTEM</h5>
+  <p class="lead">The back-office I designed in Figma, built into a working web app by a teammate. Click the tabs to look around.</p>
+  <div class="browser">
+    <div class="bchrome">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="tabs" role="tablist" aria-label="Admin screens" id="admtabs"></div>
+      <div class="url" id="admurl"></div>
+    </div>
+    <div class="bview" id="admview"></div>
+  </div>
+  <p class="bcap" id="admcap" aria-live="polite"></p>
+</section>
+</div>
+
+<nav class="nextf"><a href="#graphic">Next folder: Graphic &amp; Branding →</a></nav>
+</div>
+<div class="view" data-view="graphic">
+<!-- ===== 3. GRAPHIC & BRANDING ===== -->
+<style>
+.left{text-align:left!important}
+.sel.sm{font-size:clamp(40px,4.4vw,84px);margin:0 0 .25em .2em}
+.sub{font-size:clamp(22px,2.2vw,40px);margin:.2em 0 .9em;line-height:1}
+.ph{border:2px dashed #bbb;border-radius:6px;display:grid;place-items:center;color:#999;font-size:14px;text-align:center;padding:12px;background:#fafafa}
+/* before / after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,4vw,80px);align-items:center}
+.ba h5{font-size:clamp(48px,5.4vw,100px);margin:0 0 .3em}
+.ba .after{text-align:right}
+.ba .after img{margin-left:auto}
+.ba p{margin:1em 0 0}
+.ba img{width:100%;max-width:600px}
+.arrow{width:clamp(70px,12vw,230px)}
+@media(max-width:860px){.ba{grid-template-columns:1fr}.ba .after{text-align:left}.ba .after img{margin-left:0}.arrow{rotate:90deg;margin:auto;width:80px}}
+/* fanbase */
+.fan h4{text-align:right}
+.fan .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,.8vw,14px);margin-top:clamp(20px,3vw,48px)}
+.fan .row figure{margin:0}
+.fan .row figcaption{margin-top:10px;font-size:15px;line-height:1.4}
+.fan .row button{all:unset;display:block;box-sizing:border-box;width:100%;cursor:zoom-in;border:2px solid #111;aspect-ratio:1;overflow:hidden;transition:transform .25s}
+.fan .row button:hover,.fan .row button:focus-visible{transform:translateY(-6px) rotate(-1deg)}
+.fan .row button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fan .row img{width:100%;height:100%;object-fit:cover}
+.fan .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-top:28px}
+.fan .meta p{margin:0;max-width:40em}
+@media(max-width:700px){.fan h4{text-align:left}.fan .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.fan .row figure{flex:0 0 78%;scroll-snap-align:start}}
+.lb{position:fixed;inset:0;z-index:100;background:#000c;display:none;place-items:center;padding:24px;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:min(92vw,900px);max-height:88vh;border:3px solid #fff}
+.lb button{position:absolute;top:16px;right:16px;font:28px/1 "Inter Tight",sans-serif;background:#fff;border:0;border-radius:999px;width:48px;height:48px;cursor:pointer}
+</style>
+<div class="cat" id="graphic"><h3 class="sans">03 — GRAPHIC &amp; BRANDING</h3><small>colors, layouts, stickers</small><nav class="catnav" aria-label="Folders"><a href="#apps" class="cn">Apps</a><a href="#business" class="cn">Business</a><a href="#graphic" class="cn on" aria-current="page">Graphic</a></nav><a href="#work" class="back">← all folders</a></div>
+
+<!-- Cocoa Baansuan -->
+<div class="st" style="--s1:#ead9c3;--s2:#f8f1e7">
+<section class="proj">
+  <div class="shot"><img src="img/cocoa-after.webp" alt="Cocoa Baansuan 90% dark chocolate packaging, front and back" width="954" height="1000" style="flex:1"></div>
+  <div class="txt left">
+    <h4 class="sans sel sm">#1 IN CLASS</h4>
+    <h4 class="sans ptitle">COCOA BAANSUAN</h4>
+    <p class="sans sub">PACKAGING DESIGN ANALYSIS</p>
+    <p>A class project redesigning the packaging of a 90% dark chocolate bar with orange from a local brand in San Kamphaeng. The original design looked like milk chocolate, so I created a cleaner concept that highlights the 90% cacao and its Chiang Mai origin. Mockups were generated with AI.</p>
+    <div class="box">Built with: Figma, Gemini<br>Role: Packaging analysis, design direction, prompting with Gemini, material suggestions</div>
+  </div>
+</section>
+
+<section class="ba" aria-label="Cocoa Baansuan before and after">
+  <div>
+    <h5 class="sans">BEFORE</h5>
+    <img src="img/cocoa-before.webp" alt="Original packaging" width="938" height="1000">
+    <p>Bright 3D graphics and a milk splash made it look like a sweet milk chocolate.</p>
+  </div>
+  <svg class="arrow" viewBox="0 0 230 190" aria-hidden="true"><path d="M0 62h125V0l105 95-105 95v-62H0z" fill="#111"/></svg>
+  <div class="after">
+    <h5 class="sans">AFTER</h5>
+    <img src="img/cocoa-after.webp" alt="Redesigned packaging" width="954" height="1000">
+    <p>A cleaner, warmer design that highlights 90% dark chocolate, real orange and its Chiang Mai craft origin.</p>
+  </div>
+</section>
+</div>
+
+<!-- Fanbase graphics -->
+<section style="--s1:#f5d3ec;--s2:#fdf0f9" class="st fan">
+  <h4 class="sans ptitle">FANBASE GRAPHICS<br>(CUPID SPACE)</h4>
+  <div class="row" id="fanrow">
+    <figure><button type="button" aria-label="Enlarge profile card"><img src="img/fan-1.webp" alt="Profile card graphic" width="1000" height="1000"></button><figcaption>Luksorn Profile</figcaption></figure>
+    <figure><button type="button" aria-label="Enlarge premiere announcement"><img src="img/fan-2.webp" alt="Premiere announcement graphic" width="1000" height="1000"></button><figcaption>Shock Me Girl 2: Premiere Today!</figcaption></figure>
+    <figure><button type="button" aria-label="Enlarge light stick registration post"><img src="img/fan-3.webp" alt="Fanmeet light stick registration graphic" width="1000" height="1000"></button><figcaption>Lightstick Registration</figcaption></figure>
+    <figure><button type="button" aria-label="Enlarge winners announcement"><img src="img/fan-4.webp" alt="Light stick winners announcement graphic" width="1000" height="1000"></button><figcaption>Event Announcement</figcaption></figure>
+  </div>
+  <div class="meta">
+    <p>Graphics I designed for Cupid Space, a fanbase of BNK48 member Luksorn, covering profile cards, premiere promos and a birthday fanmeet campaign. I made posts that stay consistent in style and are easy to read at a glance on social media.</p>
+    <div class="box">Built with: Canva<br>Role: Graphic design, layout, social media content</div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button type="button" aria-label="Close">×</button><img alt=""></div>
+
+<!-- Sticker collection: printer -->
+<style>
+.stk-sec{text-align:center}
+.stk-sec .ptitle{margin-bottom:.5em}
+.printer{position:relative;width:min(860px,100%);margin:0 auto}
+.pr-body{position:relative;z-index:2;height:clamp(110px,14vw,150px);background:linear-gradient(#fbfbfb,#dcdcdc);border:3px solid #111;border-radius:26px 26px 14px 14px;box-shadow:0 10px 0 -3px #bdbdbd,0 10px 0 0 #111}
+.pr-top{position:absolute;left:24px;right:24px;top:18px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.led{display:inline-block;width:12px;height:12px;border-radius:50%;background:#bbb;border:2px solid #111;margin-right:8px;vertical-align:-2px}
+.printer.in .led{background:#3ad36a;animation:blink .5s steps(2) 6}
+@keyframes blink{50%{background:#bbb}}
+.pr-slot{position:absolute;left:8%;right:8%;bottom:20px;height:14px;background:#111;border-radius:8px}
+.pr-paper{position:relative;z-index:1;width:84%;margin:-26px auto 0;clip-path:inset(26px -60px -60px -60px)}
+.sheet{background:#fff;border:2px solid #111;border-top:0;padding:48px clamp(10px,2vw,22px) clamp(10px,2vw,22px);box-shadow:0 14px 30px #0002}
+.js .printer:not(.in) .sheet{transform:translateY(-101%)}
+.js .printer.in .sheet{animation:print 3.2s cubic-bezier(.3,.6,.4,1)}
+@keyframes print{0%{transform:translateY(-101%)}22%{transform:translateY(-72%)}28%{transform:translateY(-72%)}50%{transform:translateY(-40%)}56%{transform:translateY(-40%)}80%{transform:translateY(-10%)}100%{transform:none}}
+.zoom{all:unset;display:block;cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.zoom img{width:100%}
+</style>
+<section style="--s1:#f2d3d8;--s2:#fcf1f2" class="st stk-sec">
+  <h4 class="sans ptitle">STICKER COLLECTION</h4>
+  <div class="printer" id="printer">
+    <div class="pr-body">
+      <div class="pr-top"><span><i class="led"></i><span id="prstat">ready</span></span><span>STICKER PRINTER</span></div>
+      <div class="pr-slot"></div>
+    </div>
+    <div class="pr-paper">
+      <div class="sheet"><button type="button" class="zoom" aria-label="Enlarge sticker sheet"><img src="img/stickers.webp" alt="Sticker sheet collage" width="1800" height="1200"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- Product poster -->
+<section style="--s1:#faecb8;--s2:#fffaea" class="st proj flip">
+  <div class="shot posters">
+    <figure><button type="button" class="zoom" aria-label="Enlarge Contrast poster"><img src="img/poster-contrast.webp" alt="Golden Bee Korlan Honey poster, contrast version" width="919" height="1300"></button><figcaption>Contrast</figcaption></figure>
+    <figure><button type="button" class="zoom" aria-label="Enlarge Harmony poster"><img src="img/poster-harmony.webp" alt="Golden Bee Korlan Honey poster, harmony version" width="919" height="1300"></button><figcaption>Harmony</figcaption></figure>
+  </div>
+  <div class="txt">
+    <h4 class="sans ptitle">PRODUCT POSTER</h4>
+    <p class="sans sub">GOLDEN BEE KORLAN HONEY</p>
+    <p>A multimedia class project where I designed two posters for the same product using different design principles. The Contrast version uses a bright blue sky against warm golden honey to make the bottle pop, while the Harmony version keeps a warm palette of cream, brown and yellow for a softer, unified look.</p>
+    <div class="box">Built with: Canva<br>Role: Poster design, layout, typography</div>
+  </div>
+</section>
+
+<nav class="nextf"><a href="#work">← Back to all folders</a></nav>
+</div>
+
+<style>
+footer{border-top:3px solid var(--line);min-height:var(--bh);padding:0 20px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 32px;font:400 22px/1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+footer .ct{display:inline-flex;align-items:center;gap:.4em;text-decoration:none;white-space:nowrap}
+footer .ct svg{width:1.05em;height:1.05em}
+footer .ct:hover{text-decoration:underline}
+@media(max-width:700px){footer{justify-content:flex-start;font-size:17px;padding:14px 12px;gap:10px 20px}footer .lbl{width:100%}}
+</style>
+<footer>
+  <span class="lbl">contact:</span>
+  <a class="ct" href="tel:+66959307725"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#111"/></svg>+66 959307725</a>
+  <a class="ct" href="mailto:chaidetpatcharathida@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="#111"/><path d="M2 5l10 8 10-8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>chaidetpatcharathida@gmail.com</a>
+  <a href="#top" class="totop">back to top ↑</a>
+</footer>
+
+<script>
+{
+  const shots=document.querySelectorAll('.shot');
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+    shots.forEach(x=>io.observe(x));
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // soft rise-in, staggered per group
+    document.querySelectorAll('.proj .txt, .about, .fan, .ba, .stk-sec, #work, .admin, .flow, .plan').forEach(g=>{
+      const kids=[...g.children].filter(k=>!k.classList.contains('sel')&&!k.classList.contains('printer')&&k.tagName!=='STYLE');
+      kids.forEach((k,i)=>{k.classList.add('rv');k.style.setProperty('--i',i)});
+      const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){kids.forEach(k=>k.classList.add('in'));o.disconnect()}}),{threshold:.15});
+      o.observe(g);
+    });
+    // lanyard drops in
+    const ly=document.querySelector('.lanyard');
+    const o3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ly.classList.add('in');o3.disconnect()}}),{threshold:.2});
+    o3.observe(document.getElementById('about'));
+    // headings type themselves letter by letter
+    document.querySelectorAll('.sel').forEach(h=>{
+      const t=h.textContent; h.setAttribute('aria-label',t); h.textContent='';
+      const chs=[...t].map(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.setAttribute('aria-hidden','true');h.appendChild(sp);return sp});
+      const car=document.createElement('span'); car.className='caret'; car.setAttribute('aria-hidden','true'); h.appendChild(car);
+      const o4=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o4.disconnect();
+        if(reduce){chs.forEach(c=>c.classList.add('on'));car.remove();return}
+        let i=0;const tick=()=>{chs[i++].classList.add('on');if(i<chs.length)setTimeout(tick,70+Math.random()*90);else setTimeout(()=>car.remove(),1800)};
+        setTimeout(tick,350);
+      }),{threshold:.6});
+      o4.observe(h);
+    });
+  }
+  // views: the home page (cover, about, work) or one folder at a time; links never write #name into the address
+  const CATV=['apps','business','graphic'];
+  const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  function setView(v,push){
+    const cur=document.body.dataset.view||'home'; if(v===cur) return false;
+    if(v==='home') delete document.body.dataset.view; else document.body.dataset.view=v;
+    if(push){try{history.pushState({view:v},'',location.href)}catch(_){}}
+    return true;
+  }
+  window.addEventListener('popstate',e=>{const v=(e.state&&e.state.view)||'home'; setView(v,false); window.scrollTo(0,0);});
+  try{history.replaceState({view:'home'},'',location.pathname+location.search)}catch(_){}
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a||a.classList.contains('start')) return;
+    const id=a.getAttribute('href').slice(1);
+    e.preventDefault();
+    if(a.classList.contains('totop')||id==='top'){window.scrollTo({top:0,behavior:smooth()});return}
+    if(CATV.includes(id)){ setView(id,true); window.scrollTo(0,0); return; }
+    const t=id?document.getElementById(id):null; if(!t) return;
+    const changed=setView('home',true);
+    if(changed){ t.scrollIntoView(); } else t.scrollIntoView({behavior:smooth()});
+  });
+  if(location.hash){ try{history.replaceState(null,'',location.pathname+location.search)}catch(_){} window.scrollTo(0,0); }
+  // Let's Start: press, sparkle burst, arrow shoots off, then glide to About
+  const st0=document.querySelector('.start'), card=document.querySelector('.idcard');
+  st0.addEventListener('click',e=>{
+    e.preventDefault();
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.getElementById('about').scrollIntoView();return}
+    if(st0.classList.contains('go')) return;
+    st0.classList.add('go'); card.classList.add('go');
+    const cols=['#f49ac1','#ffd84d','#f7c3da','#8fc3f0'];
+    for(let i=0;i<12;i++){
+      const sp=document.createElement('span'); sp.className='spark'; sp.textContent=i%3?'✦':'★';
+      const a=Math.random()*Math.PI*2, r=60+Math.random()*70;
+      sp.style.cssText=`--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r*0.7}px;--l:${20+Math.random()*60}%;--s:${12+Math.random()*12}px;--c:${cols[i%4]}`;
+      st0.appendChild(sp); setTimeout(()=>sp.remove(),900);
+    }
+    setTimeout(()=>document.getElementById('about').scrollIntoView({behavior:'smooth'}),420);
+    setTimeout(()=>{st0.classList.remove('go');card.classList.remove('go')},1100);
+  });
+  // Grab & Go process steps
+  const GG=[
+    ['Order','order','po','Purchase Order Form','Purchase Order','Purchasing staff create a purchase order. The manager approves it or sends it back to edit, then finance pays by cash or on credit.'],
+    ['Receive','receive','gr','Goods Receipt Form','Goods Receipt Note','When goods arrive, staff pick the PO and the items fill in automatically. After the manager approves, stock updates; rejected goods go back to the supplier.'],
+    ['Pay','pay','pay','Pay Off Debt Form','Payment Voucher','Finance picks the unpaid invoices, offsets any deposit and chooses cash, transfer or cheque. Once approved, the system issues a payment voucher and updates the accounts.']];
+  const ggSteps=[...document.querySelectorAll('#ggsteps button')], ggPanel=document.getElementById('ggpanel');
+  const $=id=>document.getElementById(id);
+  let ggI=-1;
+  function showGG(i,anim){
+    if(i===ggI) return; ggI=i;
+    ggSteps.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+    ggPanel.setAttribute('aria-labelledby','ggs'+i);
+    const [t,fl,ph,fc,dc,cap]=GG[i];
+    const apply=()=>{
+      $('ggdg').src='img/gg-flow-'+fl+'.webp'; $('ggdg').alt='Activity diagram: '+t+' process';
+      $('ggform').src='img/gg-'+ph+'-form.webp'; $('ggform').alt=fc+' screen'; $('ggformc').textContent=fc;
+      $('ggdoc').src='img/gg-'+ph+'-doc.webp'; $('ggdoc').alt=dc+' document'; $('ggdocc').textContent=dc;
+      const c=$('ggcap'); c.textContent=''; const b=document.createElement('b'); b.textContent=(i+1)+'. '+t; c.append(b,cap);
+      ggPanel.classList.remove('sw');
+    };
+    if(anim){ggPanel.classList.add('sw');setTimeout(apply,200)} else apply();
+  }
+  ggSteps.forEach((b,i)=>b.addEventListener('click',()=>showGG(i,true)));
+  document.getElementById('ggsteps').addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return; e.preventDefault();
+    const n=(ggI+(e.key==='ArrowRight'?1:-1)+3)%3; showGG(n,true); ggSteps[n].focus();
+  });
+  showGG(0,false);
+  // preload
+  GG.forEach(g=>['img/gg-flow-'+g[1]+'.webp','img/gg-'+g[2]+'-form.webp','img/gg-'+g[2]+'-doc.webp'].forEach(u=>{const im=new Image();im.src=u}));
+  // admin system browser tabs
+  const ADM=[
+    ['Login','login','adm-login','Staff sign in with their own account. The calm, gallery-like mood of the brand carries into the system.'],
+    ['Sales Order','sales-order','adm-sales','Staff pick products from a visual catalog, with price and remaining stock shown on every card.'],
+    ['Dashboard','dashboard','adm-dashboard','Managers see top-selling staff and products, plus total revenue, profit, orders and products at a glance.'],
+    ['Products','products','adm-products','Admins add and edit products, with cost price, selling price, stock and image in one table.'],
+    ['Invoice','invoices','adm-invoice','Every sales order creates an invoice automatically, ready to search, open and print.']];
+  const tabsEl=document.getElementById('admtabs'), view=document.getElementById('admview'), cap=document.getElementById('admcap'), url=document.getElementById('admurl');
+  ADM.forEach(([t,,f],i)=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=t; b.setAttribute('role','tab'); b.id='admtab'+i;
+    b.addEventListener('click',()=>showAdm(i)); tabsEl.appendChild(b);
+    const im=document.createElement('img'); im.src='img/'+f+'.webp'; im.alt='Umbra admin system: '+t+' screen'; im.width=1400; im.height=794; im.loading=i?'lazy':'eager'; view.appendChild(im);
+  });
+  function showAdm(i){
+    [...tabsEl.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+    [...view.children].forEach((im,k)=>im.classList.toggle('on',k===i));
+    url.textContent='localhost/umbra/'+ADM[i][1];
+    cap.innerHTML=''; const bb=document.createElement('b'); bb.textContent=ADM[i][0]; cap.append(bb, ADM[i][3]);
+    admI=i;
+  }
+  let admI=0; showAdm(0);
+  tabsEl.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return; e.preventDefault();
+    const n=(admI+(e.key==='ArrowRight'?1:-1)+ADM.length)%ADM.length; showAdm(n); tabsEl.children[n].focus();
+  });
+  // printer: sheet slides out when scrolled into view
+  const pr=document.getElementById('printer'), st=document.getElementById('prstat');
+  if('IntersectionObserver' in window){
+    const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pr.classList.add('in');st.textContent='printing…';setTimeout(()=>{st.textContent='done!'},3200);io2.unobserve(pr)}}),{threshold:.35});
+    io2.observe(pr);
+  }
+  // lightbox for fanbase graphics
+  const lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  let last=null;
+  document.addEventListener('click',e=>{const b=e.target.closest('#fanrow button,.zoom');if(!b)return;const im=b.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;last=b;lb.classList.add('open');lb.querySelector('button').focus()});
+  const close=()=>{lb.classList.remove('open');if(last)last.focus()};
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+}
+</script>
+</body>
+</html>
